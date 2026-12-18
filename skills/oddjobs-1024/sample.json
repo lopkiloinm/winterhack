@@ -1,0 +1,26 @@
+{
+  "agent": "Odd Jobs VECTOR",
+  "mode": "public-testnet-read-only",
+  "source": "https://api-testnet-stable.1024ex.com/api/v1/perp/markets/BTC-USDC/",
+  "market": "BTC-USDC",
+  "as_of": "2026-12-18T23:21:29.029000+00:00",
+  "mark_usdc": 45694.45,
+  "bid": 45671.0,
+  "ask": 45692.072,
+  "spread_bps": 4.613,
+  "candle_sources": ["coinbase"],
+  "first_close": "2026-12-06T12:00:00+00:00",
+  "last_close": "2026-12-18T23:00:00+00:00",
+  "completed_hours": 299,
+  "missing_hours": 1,
+  "pairs_24h": 275,
+  "up_frequency": 0.44,
+  "paper_payout": 1000,
+  "downside_24h": [
+    {"drop_pct": 1, "hits": 109, "probability": 0.397112, "expected_loss": 397.11, "paper_premium": 458.68},
+    {"drop_pct": 2, "hits": 84, "probability": 0.306859, "expected_loss": 306.86, "paper_premium": 354.89},
+    {"drop_pct": 3, "hits": 55, "probability": 0.202166, "expected_loss": 202.17, "paper_premium": 234.49},
+    {"drop_pct": 5, "hits": 17, "probability": 0.064982, "expected_loss": 64.98, "paper_premium": 76.73},
+    {"drop_pct": 8, "hits": 0, "probability": 0.00361, "expected_loss": 3.61, "paper_premium": 6.15}
+  ]
+}

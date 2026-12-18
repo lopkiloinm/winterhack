@@ -2,6 +2,7 @@
 
 import json
 import os
+from datetime import datetime
 from pathlib import Path
 import httpx
 from river_guard import guard
@@ -32,6 +33,14 @@ if "spread_bps" in check:
             url="https://github.com/lopkiloinm/winterhack/blob/master/river_guard.py",
         )
     ]
+sample = json.loads((root / "skills/oddjobs-1024/sample.json").read_text())
+s["evidence"]["exchange"] = [
+    dict(
+        at=datetime.fromisoformat(sample["as_of"]).timestamp(),
+        text=f"Recorded BTC-USDC mark {sample['mark_usdc']:,.2f} USDC · {sample['spread_bps']} bps spread. {sample['downside_24h'][2]['hits']} of {sample['pairs_24h']} overlapping daily returns fell at least 3%. View the skill and snapshot.",
+        url="https://github.com/lopkiloinm/winterhack/tree/master/skills/oddjobs-1024",
+    )
+]
 # Opt in to a single AIsa review on export; no keys or client calls in the replay.
 if os.getenv("VECTOR_REVIEW") == "1":
     key = os.getenv("AISA_API_KEY") or next(
