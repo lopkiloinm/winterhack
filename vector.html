@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>VECTOR / BTC Risk Desk</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #0b1015;
+      color: #e8edf1;
+      font: 14px system-ui;
+      margin: 0;
+    }
+    main {
+      max-width: 1360px;
+      margin: auto;
+      padding: 24px 4vw;
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #32414a;
+      padding-bottom: 22px;
+    }
+    strong {
+      letter-spacing: 4px;
+      font-size: 20px;
+    }
+    i,
+    .pos,
+    a {
+      color: #58e2bf;
+    }
+    i {
+      font-style: normal;
+    }
+    small,
+    label,
+    summary {
+      color: #a2b4bf;
+      font:
+        12px ui-monospace,
+        monospace;
+    }
+    label {
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 38px;
+      letter-spacing: -1px;
+      margin: 8px 0;
+    }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.4px;
+      margin: 0 0 16px;
+    }
+    section {
+      border: 1px solid #283844;
+      background: #101921;
+      border-radius: 12px;
+      padding: 22px;
+      min-width: 0;
+      margin-top: 18px;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .tiles {
+      display: flex;
+      gap: 26px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    b {
+      display: block;
+      font:
+        22px ui-monospace,
+        monospace;
+      margin-top: 6px;
+    }
+    .neg {
+      color: #ff907c;
+    }
+    p {
+      color: #a5b6c3;
+      line-height: 1.55;
+      font-size: 13px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      white-space: nowrap;
+      border-collapse: collapse;
+      font:
+        13px ui-monospace,
+        monospace;
+    }
+    td,
+    th {
+      text-align: right;
+      border-bottom: 1px solid #24343f;
+      padding: 13px 9px;
+    }
+    th {
+      color: #8ea5b5;
+      font-weight: 400;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    button {
+      color: #7fe5cb;
+      background: #173630;
+      border: 1px solid #305951;
+      border-radius: 5px;
+      padding: 8px;
+      cursor: pointer;
+    }
+    button + button {
+      background: #38292a;
+      color: #ffad99;
+      border-color: #66433d;
+    }
+    button:hover {
+      filter: brightness(1.4);
+    }
+    summary {
+      cursor: pointer;
+      padding: 9px 0;
+    }
+    a {
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    svg {
+      width: 100%;
+      height: 118px;
+      margin-top: 18px;
+    }
+    .badge {
+      border: 1px solid #75633f;
+      color: #edc181;
+      border-radius: 20px;
+      font: 11px monospace;
+      letter-spacing: 1px;
+      padding: 6px 10px;
+    }
+    #status {
+      color: #ffc58c;
+    }
+    @media (max-width: 880px) {
+      .split {
+        display: block;
+      }
+      section {
+        padding: 16px;
+      }
+      .tiles {
+        gap: 15px;
+      }
+      b {
+        font-size: 18px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <strong><i>◢</i> VECTOR</strong
+      ><small>BTC / USD &nbsp; · &nbsp; QUANT RESEARCH DESK</small
+      ><span class="badge">PAPER ONLY</span>
+    </header>
+    <p id="status">Collecting market data and running Jev 1.16…</p>
+    <div id="desk"></div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      money = (x) =>
+        x.toLocaleString("en-US", { style: "currency", currency: "USD" }),
+      pct = (x) => (100 * x).toFixed(1) + "%",
+      date = (x) => new Date(x * 1000).toLocaleString(),
+      tile = (k, v, c = "") =>
+        `<div><label>${k}</label><b class="${c}">${v}</b></div>`,
+      esc = (s) =>
+        String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+    const table = (names, rows) =>
+      `<div class="scroll"><table><thead><tr>${names
+        .split("|")
+        .map((x) => `<th>${x}</th>`)
+        .join(
+          "",
+        )}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    let last = "";
+    async function update() {
+      const s = await (await fetch("/state")).json();
+      if (!s.at && !s.error) return;
+      const stale = Date.now() / 1000 - s.at > 330;
+      $("status").textContent = [
+        s.error,
+        stale ? "STALE · trading suspended" : null,
+        ...(s.warnings || []),
+      ]
+        .filter(Boolean)
+        .join(" / ");
+      if (!s.at) return;
+      const key = JSON.stringify([s.at, s.pools, stale, s.error]);
+      if (last === key) return;
+      last = key;
+      const f = s.forecast,
+        prices = s.prices.slice(-73),
+        lo = Math.min(...prices),
+        hi = Math.max(...prices),
+        pts = prices
+          .map((x, i) => `${i * 10},${114 - (110 * (x - lo)) / (hi - lo || 1)}`)
+          .join(" ");
+      $("desk").innerHTML =
+        `<div class="row"><small>SNAPSHOT &nbsp; ${date(s.at)}</small><small>5 MIN CYCLE / 3 LOCAL FETCH AGENTS</small></div><div class="split"><section><label>01 &nbsp; Pulse / Coinbase · 72 hours</label><h1>${money(prices.at(-1))}</h1><div class="row">${Object.entries(
+          s.trend,
+        )
+          .map(
+            ([h, v]) =>
+              `<small>${h} <span class="${v >= 0 ? "pos" : "neg"}">${v}%</span></small>`,
+          )
+          .join("")}</div>
+ <svg viewBox="0 0 720 120" preserveAspectRatio="none" aria-label="Hourly BTC USD closes"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#58e2bf" stop-opacity=".27"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><polygon points="0,120 ${pts} 720,120" fill="url(#fade)"/><polyline points="${pts}" fill="none" stroke="#58e2bf" stroke-width="2"/></svg>
+ <div class="tiles">${tile("P(up) · 24h", pct(f.probability), "pos") + tile("Mean return", pct(f.mean)) + tile("Mean target", money(prices.at(-1) * (1 + f.mean)))}</div>
+ ${
+   s.scores
+     ? table(
+         "Jev 1.16 evidence|P(yes)|Derived logit",
+         ["up", "tail"].map((k, i) => [
+           i ? "Elevated downside" : "Bullish",
+           pct(s.scores[k]),
+           f.logits[k].toFixed(3),
+         ]),
+       )
+     : "Historical baseline"
+ }
+ <p>Baseline up ${pct(f.base)} · ${f.returns.length} overlapping 24h windows. Jev scores the evidence, not outcome odds. Logits clipped at ±2 for weighting. Experimental, not backtested.</p></section>
+ <section><label>02 &nbsp; Cover / Scenario quotes</label><h2 style="margin-top:12px">24-hour BTC downside insurance</h2><p>Fixed $1,000 payout if BTC closes at or below the trigger. No intraday barrier. Indicative simulation only.</p>
+ ${table(
+   "Drop|Trigger|Hits|Risk|E[loss]|Premium",
+   s.insurance.map((r) => [
+     pct(r.drop),
+     money(prices.at(-1) * (1 - r.drop)),
+     r.hits,
+     pct(r.p),
+     money(r.loss),
+     `<i>${money(r.premium)}</i>`,
+   ]),
+ )}
+ <p>Premium = weighted expected payout × 1.15 + $2. One pseudo-hit and one pseudo-miss smooth each estimate. Zero historical hits mean insufficient tail data, not safety.</p>
+ <details><summary>Pricing assumptions</summary><p>Each historical return receives weight exp(0.08 × bullish logit × direction + 0.16 × downside logit for returns ≤ −3%). Weights are normalized. Coefficients and loading are illustrative, not fitted. The small sample omits long-run crash risk.</p></details></section></div>
+ <section><label>03 &nbsp; Depth / Binary LMSR</label><div class="row"><h2 style="margin-top:12px">Cross-venue liquidity simulator</h2><small>$1,000 TOTAL LOSS BUDGET · 1.5% FEE</small></div>
+ ${
+   s.pools.length
+     ? table(
+         "BTC above / expiry|Kalshi B/A|Poly B/A|Gap|Budget|Depth b|YES|Net qty|Fees|LP if YES|LP if NO|Paper YES",
+         s.pools.map((r, i) => [
+           money(r.strike) + "<br><small>" + date(r.expiry) + "</small>",
+           ...r.quotes.map((q) => q.map((x) => x.toFixed(3)).join(" / ")),
+           pct(r.gap),
+           money(r.budget),
+           r.b.toFixed(1),
+           pct(r.price ?? r.prior),
+           r.q,
+           money(r.fees),
+           money(r.cash - r.q),
+           money(r.cash),
+           stale || s.error || r.paused
+             ? "Paused"
+             : `<button onclick="fill(${s.at},${i},25)">Buy 25</button> <button onclick="fill(${s.at},${i},-25)">Sell 25</button>`,
+         ]),
+       )
+     : "<p>No qualifying pairs. No synthetic quotes substituted.</p>"
+ }
+ <p>Every five minutes the maker reserves existing exposure, then allocates more depth to tighter, better-aligned markets. Prior = inverse-spread weighted mid. Different settlement indices (BRTI vs Binance USDT), up to $0.01 strike difference. Reference quotes only. No live execution or guaranteed profit.</p>
+ <details><summary>LP accounting & limits</summary><p>Each click simulates a trader against the pool. C(q) = b ln(1 − p + p exp(q/b)). Fees accrue on absolute cost change. LP scenarios show net cash after settlement. Loss bound per pool = −b ln(min(p,1−p)). Reject spreads over 15¢ or disagreement over 20¢. Session positions and fees carry forward until server restart. Missing or expired books freeze at last quotes with loss reserves locked. No automatic settlement.</p></details><p id="tx"></p></section>
+ <div class="split">${Object.entries(s.evidence)
+   .map(
+     ([k, v]) =>
+       `<section><h2>${k === "news" ? "Market headlines" : "Mastodon / #Bitcoin"} · ${v.length}</h2>${v.map((x) => `<p><small>${date(x.at)}</small><br><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.text)}</a></p>`).join("")}</section>`,
+   )
+   .join("")}</div>`;
+    }
+    async function fill(at, index, size) {
+      const r = await fetch("/fill", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ at, index, size }),
+      });
+      await update();
+      if ($("tx"))
+        $("tx").textContent = r.ok
+          ? "Paper fill · average price " + pct((await r.json()).paid / size)
+          : "Order rejected: stale book, expiry or position limit.";
+    }
+    function poll() {
+      update().catch(
+        () => ($("status").textContent = "Connection lost · quotes stale"),
+      );
+    }
+    poll();
+    setInterval(poll, 5000);
+  </script>
+</html>
