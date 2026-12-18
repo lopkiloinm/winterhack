@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import httpx
+from river_guard import guard
 
 root = Path(__file__).parent
 site = root / ".northstar/screening"
@@ -21,6 +22,16 @@ for pool in s["pools"]:
 s["forecast"] = {
     k: v for k, v in s["forecast"].items() if k not in ("returns", "weights")
 }
+side = "long" if s["forecast"]["probability"] > 0.5 else "short"
+check = guard(side=side)
+if "spread_bps" in check:
+    s["evidence"]["river"] = [
+        dict(
+            at=check["book_time_ms"] / 1000,
+            text=f"{check['decision']} · BTC {side} scenario · 20 test USDC at 2×. Spread {check['spread_bps']} bps vs 10 bps limit. {'; '.join(check['reasons'])} No order sent.",
+            url="https://github.com/lopkiloinm/winterhack/blob/master/river_guard.py",
+        )
+    ]
 # Opt in to a single AIsa review on export; no keys or client calls in the replay.
 if os.getenv("VECTOR_REVIEW") == "1":
     key = os.getenv("AISA_API_KEY") or next(
