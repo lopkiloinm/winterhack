@@ -299,7 +299,7 @@
  <div class="split">${Object.entries(s.evidence)
    .map(
      ([k, v]) =>
-       `<section><h2>${k === "news" ? "Market headlines" : k === "exchange" ? "1024EX / Testnet baseline" : k === "river" ? "RiverBit / Testnet risk guard" : k === "review" ? "AIsa / Model risk review" : k === "trends" ? "Glasser / US search interest" : "Mastodon / #Bitcoin"} · ${v.length}</h2>${v.map((x) => `<p><small>${date(x.at)}</small><br><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.text)}</a></p>`).join("")}</section>`,
+       `<section><h2>${k === "news" ? "Market headlines" : k === "factpulse" ? "FactPulse / @msmolkin" : k === "bearcase" ? "BearCase / @rb_robbie99" : k === "exchange" ? "1024EX / Testnet baseline" : k === "river" ? "RiverBit / Testnet risk guard" : k === "review" ? "AIsa / Model risk review" : k === "trends" ? "Glasser / US search interest" : "Mastodon / #Bitcoin"} · ${v.length}</h2>${v.map((x) => `<p><small>${date(x.at)}</small><br><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.text)}</a></p>`).join("")}</section>`,
    )
    .join("")}</div>`;
     }

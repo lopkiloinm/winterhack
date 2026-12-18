@@ -6,6 +6,7 @@ from datetime import datetime
 from pathlib import Path
 import httpx
 from river_guard import guard
+from bearcase import BEARCASE, OUTPUT
 
 root = Path(__file__).parent
 site = root / ".northstar/screening"
@@ -23,6 +24,45 @@ for pool in s["pools"]:
 s["forecast"] = {
     k: v for k, v in s["forecast"].items() if k not in ("returns", "weights")
 }
+# Recheck a rounded Coinbase threshold through the acquired marketplace verifier.
+threshold = int(s["prices"][-1] // 1000) * 1000
+claim = f"Bitcoin is currently trading above ${threshold:,} today."
+try:
+    fact = (
+        httpx.post(
+            "https://pactdesk.elementalearn.com/api/v1/factpulse",
+            json={"claim": claim},
+            timeout=8,
+        )
+        .raise_for_status()
+        .json()
+    )
+    checked = datetime.fromisoformat(fact["checked_at_utc"]).timestamp()
+    if abs(checked - s["at"]) > 360 or fact["verdict"] not in (
+        "VERIFIED",
+        "CONTRADICTED",
+        "UNVERIFIED",
+    ):
+        raise ValueError("stale or invalid verdict")
+    s["evidence"]["factpulse"] = [
+        dict(
+            at=checked,
+            text=f"{claim} {fact['verdict']} · {fact['summary'][:320]} Same Coinbase underlying; not an independent exchange.",
+            url="https://pactdesk.elementalearn.com/#direct-workbench",
+        )
+    ]
+except (httpx.HTTPError, ValueError, TypeError, KeyError):
+    s["warnings"].append("FactPulse verification unavailable")
+if OUTPUT.exists():
+    record = json.loads(OUTPUT.read_text())
+    if record["agent"] == BEARCASE and record["source"] == "chat_protocol":
+        s["evidence"]["bearcase"] = [
+            dict(
+                at=datetime.fromisoformat(record["saved_at"]).timestamp(),
+                text=record["prompt"] + " · " + record["response"][:1200],
+                url="https://asi1.ai/ai/" + BEARCASE,
+            )
+        ]
 side = "long" if s["forecast"]["probability"] > 0.5 else "short"
 check = guard(side=side)
 if "spread_bps" in check:
