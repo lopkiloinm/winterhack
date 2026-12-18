@@ -1,6 +1,7 @@
 """Export a self-contained, historical VECTOR session for the screening site."""
 
 import json
+import os
 from pathlib import Path
 import httpx
 
@@ -20,6 +21,44 @@ for pool in s["pools"]:
 s["forecast"] = {
     k: v for k, v in s["forecast"].items() if k not in ("returns", "weights")
 }
+# Opt in to a single AIsa review on export; no keys or client calls in the replay.
+if os.getenv("VECTOR_REVIEW") == "1":
+    key = os.getenv("AISA_API_KEY") or next(
+        line.split("=", 1)[1].strip().strip("\"'")
+        for line in (root / ".env").read_text().splitlines()
+        if line.startswith("AISA_API_KEY=")
+    )
+    summary = dict(
+        returns_pct=s["trend"],
+        forecast=s["forecast"],
+        windows=len(s["prices"]) - 25,
+        downside=s["insurance"],
+        venue_gaps=[p["gap"] for p in s["pools"]],
+    )
+    result = (
+        httpx.post(
+            "https://api.aisa.one/v1/chat/completions",
+            headers={"Authorization": "Bearer " + key},
+            timeout=25,
+            json={
+                "model": "gpt-4.1-mini",
+                "max_tokens": 180,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": "Audit this simulated BTC desk. In at most 60 words, flag the most material statistical weakness using a supplied number, and suggest a specific validation test. Historical 24h windows overlap. No trade advice. Plain text.",
+                    },
+                    {"role": "user", "content": json.dumps(summary)},
+                ],
+            },
+        )
+        .raise_for_status()
+        .json()
+    )
+    review = result["choices"][0]["message"]["content"].strip()
+    if not review or key in review:
+        raise ValueError("Invalid AIsa response")
+    s["evidence"]["review"] = [dict(at=s["at"], text=review, url="https://aisa.one/")]
 page = (root / "vector.html").read_text()
 page = page.replace(
     'const s = await (await fetch("/state")).json();', "const s = snapshot;"

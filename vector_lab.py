@@ -138,6 +138,30 @@ async def collect(client):
         f"{h}h": round(100 * (prices[-1] / prices[-1 - h] - 1), 3)
         for h in (1, 6, 24, 72)
     }
+    # One manually refreshed Glasser / SerpApi snapshot, never billed on polling.
+    path = ROOT / ".northstar/btc-trends.json"
+    if path.exists():
+        try:
+            points = json.loads(path.read_text())["interest_over_time"]["timeline_data"]
+            rows = sorted(
+                (int(i["timestamp"]), int(i["values"][0]["extracted_value"]))
+                for i in points
+                if not i.get("partial_data") and i["values"][0]["query"] == "Bitcoin"
+            )
+            t, value = rows[-1]
+            prior = dict(rows)[t - 86400]
+            if 0 <= now - t <= 21600 and 0 <= value <= 100 and 0 <= prior <= 100:
+                evidence["trends"] = [
+                    dict(
+                        at=t,
+                        text=f"Glasser / SerpApi: US Bitcoin Google Trends interest {value}/100 vs {prior}/100 one day earlier. Search attention, not directional sentiment.",
+                        url="https://trends.google.com/trends/explore?date=now%207-d&geo=US&q=Bitcoin",
+                    )
+                ]
+            else:
+                warnings.append("Glasser snapshot expired or invalid; omitted")
+        except (ValueError, KeyError, IndexError, TypeError, OSError):
+            warnings.append("Glasser snapshot incomplete; omitted")
     scores = None
     try:
         scores = await jev(
