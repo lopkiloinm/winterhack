@@ -11,6 +11,7 @@ def package():
     output = STORE / "Northstar.zip"
     sources = [
         "northstar.py",
+        *(f"agents/{name}/README.md" for name in ROLES),
         "renderer.py",
         "frost.py",
         "test_renderer.py",

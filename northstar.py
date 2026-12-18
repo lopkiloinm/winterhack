@@ -256,6 +256,7 @@ class Studio:
                 name="Northstar " + name,
                 seed=seeds[name],
                 port=8150 + i,
+                readme_path=str(ROOT / "agents" / name / "README.md"),
                 host="127.0.0.1",
                 description=f"{role}. Send demo for a sample or a JSON campaign brief.",
                 mailbox=public,
