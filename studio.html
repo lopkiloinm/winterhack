@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar • The Christmas Ad Workshop</title>
+<style>
+:root{color-scheme:dark;--ink:#092420;--gold:#efc583;--ivory:#fff6e2;--line:#ebd3a536;--red:#a52e25;--serif:Baskerville,'Iowan Old Style','Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding:24px}body{margin:0;background:#081b19;color:var(--ivory);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,a,summary{cursor:pointer;color:inherit}button{border:none;padding:0;background:none}a{text-decoration:none}button,a{transition:color .2s,background-color .2s,transform .2s}button:hover,a:hover{color:var(--gold)}:focus-visible{outline:3px solid #d99142;outline-offset:4px}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1,h2,h3,.wordmark{font:400 1em/1 var(--serif);letter-spacing:-.035em}.wrap{width:min(1200px,89%);margin:auto}.micro,.eyebrow{font:600 11px/1.45 'SFMono-Regular',Consolas,monospace;text-transform:uppercase;letter-spacing:.15em}.eyebrow{color:var(--gold);display:flex;align-items:center;gap:13px}.eyebrow:before{content:'';height:1px;width:38px;background:currentColor}.row,nav,.wordmark,.watch,.heading{display:flex;align-items:center;gap:12px}.spread,nav,.heading{justify-content:space-between}header{position:relative;isolation:isolate;background:linear-gradient(90deg,#061714 0%,#061714d9 21%,#06171422 68%),linear-gradient(#021616a6,transparent 30%,transparent 55%,#081b19 100%),url('/assets/overview.jpg') center 45%/cover;overflow:hidden}nav{height:82px;border-bottom:1px solid var(--line)}.wordmark{font-size:30px;letter-spacing:-.04em}.star{width:39px;height:43px;color:var(--gold)}.watch{border:1px solid #ffdea470;border-radius:40px;padding:10px 19px;font-weight:500;font-size:14px;background:#05151255;backdrop-filter:blur(8px)}.watch:before{content:'';border:5px solid transparent;border-left:8px solid var(--gold);border-right:0}.watch:hover{background:#0e2823}.hero{padding:clamp(44px,5vw,80px) 0 72px;animation:rise .8s both}h1{font-size:clamp(64px,7.25vw,111px);line-height:.93;letter-spacing:-.055em;margin:22px 0}h1 em{color:#f6ce8d;font-weight:400}.hero p{font-size:clamp(16px,1.3vw,19px);max-width:440px;color:#f0e9dc;text-wrap:pretty;text-shadow:0 2px 8px black}.snow{position:absolute;inset:0;z-index:-1;pointer-events:none}.snow i{position:absolute;background:#fff7d7;border-radius:100%;top:-5%;animation:fall linear infinite;box-shadow:0 0 6px #ffd488aa}@keyframes fall{from{transform:translate(0,0)}to{transform:translate(-7vw,620px)}}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+main{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:5%;align-items:start;padding-bottom:72px;animation:rise .7s .15s both}.paper{color-scheme:light;color:var(--ink);position:relative;background:linear-gradient(120deg,#fff9eb,#f2e6cb);padding:clamp(26px,3.05vw,46px);border-radius:5px;box-shadow:0 16px 48px #010b0970;overflow:hidden}.paper:before{position:absolute;content:'';inset:0 0 auto;height:7px;background:repeating-linear-gradient(-50deg,#9a3429 0 13px,transparent 13px 24px,#1d5245 24px 37px,transparent 37px 48px)}.paper .micro{color:#8b372c}.paper button:hover{color:#912b1d}.paper .heading{margin-bottom:25px}.stamp{transform:rotate(9deg);border:1px solid #ac4c3a;border-radius:50%;width:64px;aspect-ratio:1;display:grid;place-items:center;outline:1px dashed #ac4c3a;outline-offset:3px;flex:none}.stamp .star{color:#ac4c3a}.paper h2{margin-top:8px}h2{font-size:clamp(32px,3vw,46px)}fieldset{padding:0;margin:0;border:none;min-width:0}fieldset:disabled{opacity:.65}label,legend,.label,summary{display:block;font-size:14px;font-weight:600}input,textarea,select{display:block;border:1px solid #18382e42;background:#fffdf680;border-radius:5px;font-size:15px;font-weight:400;width:100%;padding:10px 12px;min-width:0;outline-offset:1px}label input,label textarea,label select{margin-top:6px}textarea{resize:vertical;min-height:66px}input:focus,textarea:focus,select:focus{outline:2px solid #457763}.fields{display:grid;gap:17px}.pair{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}.hint,small{font-size:13px;font-weight:400;color:#56625a}.text{font-size:13px;text-decoration:underline;text-underline-offset:3px;font-weight:500}.review{display:flex;gap:6px;align-items:center;margin-top:8px}.remove{font-size:22px;padding:4px;color:#77574d}.drop{display:flex;align-items:center;gap:14px;border:1px dashed #35564977;padding:12px;position:relative;border-radius:5px;cursor:pointer}.drop:hover,.drop:focus-within{background:#fff8e8;outline:1px solid #457763}.drop input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer;height:100%}.drop img{width:50px;height:50px;object-fit:cover;border-radius:4px}.drop span{overflow-wrap:anywhere}.drop b{font-size:24px;font-weight:400}.paper details{border-top:1px solid #143a302a;padding-top:15px}summary{display:list-item}.credit{border-left:2px solid #baa076;padding-left:12px;margin:14px 0;display:grid;gap:9px}.cta,.download{display:flex;align-items:center;justify-content:center;gap:16px;padding:15px;border-radius:5px;background:#9c2c23;color:white;font-weight:600;box-shadow:inset 0 1px 0 #ffdcaf59,0 3px 10px #841e181c}.paper .cta:hover,.download:hover{color:white;background:#812219;transform:translateY(-2px)}.cta:disabled{cursor:wait;transform:none}.cta svg{width:22px}.error{color:#96271f}.desk{min-width:0;display:grid;gap:36px;padding-top:9px}.desk h2{margin:10px 0 22px}.desk.started .log{grid-row:1}.crew{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.agent{display:grid;justify-items:center;gap:10px;font:18px var(--serif);position:relative}.portrait{width:min(100%,78px);aspect-ratio:1;border-radius:50%;background:#e5cfaa right center/300% auto no-repeat;box-shadow:0 0 0 3px #0a201d,0 0 0 4px #c39b5966;transition:.3s}.agent:hover .portrait,.agent.active .portrait{transform:translateY(-4px);box-shadow:0 0 0 3px #0a201d,0 0 0 4px var(--gold),0 0 24px #efbc5544}.agent.active{color:var(--gold)}.agentInfo{margin-top:19px;padding:14px 0;border-block:1px solid var(--line);color:#c6cec3;font-size:14px}.agentInfo strong{font:22px var(--serif);color:var(--ivory);margin-right:8px}.addr{font:12px/1.5 monospace;color:var(--gold);overflow-wrap:anywhere;text-align:left;user-select:all}.agentInfo .row{flex-wrap:wrap;gap:6px 14px}.desk .hint{color:#b0bfb5}.reel .heading{margin-bottom:15px}.switch{display:flex;padding:3px;border:1px solid var(--line);border-radius:24px}.switch button{font-size:13px;padding:6px 14px;border-radius:24px}.switch [aria-pressed=true]{background:#f5d296;color:#102622}video{width:100%;aspect-ratio:16/9;background:#030c0c;display:block;border-radius:6px;box-shadow:0 12px 28px #0003}.caption{margin-top:12px;font-size:14px;color:#cdd6ca}.log{border-top:1px solid var(--line);padding-top:24px;min-width:0}.log h2{margin-bottom:12px}.log p{color:#c6cec3;overflow-wrap:anywhere}.log .problem{color:#ffc0a7}.log.busy .eyebrow:before{animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.25}}#events{max-height:430px;overflow:auto;margin-top:14px}#events details{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}#events summary{font-weight:400}#events b{color:var(--gold);margin-right:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 monospace;color:#e4ddca;background:#ffffff09;padding:12px;border-radius:4px}.actions{display:flex;gap:20px;align-items:center;margin:14px 0;flex-wrap:wrap}.actions a{color:var(--gold)}.actions .download{color:white}footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--gold)}dialog{width:min(92vw,1080px);background:#0a221e;color:var(--ivory);border:1px solid var(--line);border-radius:8px;padding:18px}dialog::backdrop{background:#010908e6;backdrop-filter:blur(9px)}dialog .row{margin-bottom:14px}dialog button{font-size:26px;padding:0 8px}
+@media(max-width:960px){main{gap:4%}.crew{grid-template-columns:repeat(3,1fr);row-gap:20px}.pair{grid-template-columns:1fr}.reel .heading{flex-wrap:wrap}.paper{padding:28px 22px}.stamp{width:50px}}
+@media(max-width:740px){.wrap{width:91%}header{background:linear-gradient(#031916b8,transparent 28%,#071b1999 51%,#081b19 99%),url('/assets/overview.jpg') center top/cover}nav{height:66px}.watch{font-size:12px;padding:8px 12px;gap:7px}.wordmark{font-size:25px;gap:6px}.star{width:30px}.hero{padding:105px 0 35px;text-shadow:0 2px 20px #001411}h1{font-size:clamp(48px,12.6vw,76px);margin:14px 0}.hero p{font-size:15px}.micro,.eyebrow{font-size:10px}.paper{padding:28px 20px}.paper .heading{margin-bottom:18px}main{grid-template-columns:1fr;gap:30px;padding-bottom:44px}.desk{gap:28px}.portrait{width:72px}.log{grid-row:1}.desk:not(.started) .log{grid-row:auto}input,textarea,select{font-size:16px}.switch button{padding:6px 10px}footer .row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.snow{display:none}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="north" viewBox="0 0 44 48"><path fill="currentColor" d="M22 0l3 17 11-7-7 11 15 3-15 3 7 11-11-7-3 17-3-17-11 7 7-11-15-3 15-3-7-11 11 7z"/><circle cx="22" cy="24" r="3" fill="#102622"/></symbol></svg>
+<header><div class="snow" aria-hidden="true"></div><div class="wrap">
+<nav><a class="wordmark" href="#"><svg class="star"><use href="#north"/></svg>Northstar</a><button class="watch" id="watch">Watch the film</button></nav>
+<div class="hero"><div class="eyebrow">North Pole &nbsp; / &nbsp; Production desk</div><h1>The Christmas<br><em>Ad Workshop</em></h1><p>Six Fetch.ai agents turn your brief into a 15-second holiday ad. Watch them make the first cut, catch mistakes and deliver the film.</p></div>
+</div></header>
+<main class="wrap">
+<form id="brief" class="paper">
+<div class="heading"><div><div class="micro">Special delivery &nbsp; / &nbsp; North Pole</div><h2>Your ad brief</h2></div><div class="stamp" aria-hidden="true"><svg class="star"><use href="#north"/></svg></div></div>
+<fieldset id="inputs" class="fields">
+<div class="row spread"><span class="hint" id="source">Holly’s bakery demo</span><button type="button" class="text" id="reset">Start blank</button></div>
+<div class="pair"><label>Brand<input id="brand" required maxlength="32" placeholder="Your business"></label><label>Product<input id="product" required maxlength="45" placeholder="What are you selling?"></label></div>
+<label>Campaign goal<input id="goal" required maxlength="64" placeholder="What should viewers do?"></label>
+<div><div class="row spread"><span class="label" id="reviewTitle">Sample reviews</span><button class="text" type="button" id="addReview">+ Add review</button></div><div id="reviews"></div><small id="sampleNote">Fictional examples for Holly’s demo. Replace with your own.</small></div>
+<div><label class="drop"><b id="plus">+</b><img id="thumb" hidden alt="Product preview"><span><span id="fileName">Add a product photo</span><br><small>Optional · JPEG or PNG · up to 4 MB</small></span><input id="photo" type="file" accept="image/jpeg,image/png"></label><div class="row spread"><small id="template">Without a photo, we’ll use the bakery template.</small><button id="removePhoto" type="button" class="text" hidden>Remove</button></div></div>
+<details id="credits"><summary>Creator contributions <small>· Optional</small></summary><div id="creditRows"></div><button type="button" class="text" id="addCredit">+ Add contribution</button></details>
+<div class="row spread"><span class="hint">Reference: <strong id="chosen">Holly</strong></span><a class="text" href="#reference" style="color:inherit">Choose a film</a></div>
+<p role="alert" class="error" id="formError"></p><button type="submit" class="cta" id="send"><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="2" width="22" height="16" rx="2"/><path d="m2 4 10 8 10-8"/></svg><span>Send to the workshop</span></button>
+</fieldset></form>
+<div class="desk" id="desk">
+<section><div class="eyebrow">The crew</div><h2>Meet the elves</h2><div id="crew" class="crew"></div><div class="agentInfo" aria-live="polite"><div><strong id="agentName"></strong><span id="role"></span></div><div class="row"><span class="addr" id="address"></span><button id="copy" class="text" hidden>Copy address</button></div><small class="hint" id="network"></small></div></section>
+<section class="reel" id="reference"><div class="heading"><div class="eyebrow">Reference film</div><div class="switch" id="films"><button aria-pressed="true">Holly</button><button aria-pressed="false">Workshop</button></div></div>
+<video id="preview" controls playsinline preload="metadata" src="/assets/Holly.mp4#t=0.5" aria-label="Reference film"></video><div class="row spread caption"><span id="caption">Holly’s gingerbread commercial</span><a class="text" id="openFilm" href="/assets/Holly.mp4" target="_blank" rel="noopener">Open film ↗</a></div></section>
+<section id="log" class="log" tabindex="-1"><div class="eyebrow">Production log</div><h2 id="status">Awaiting your brief</h2><p id="message" role="status">Agent handoffs and quality checks will appear here.</p><button id="retry" class="text" hidden>Resume live updates</button>
+<video id="result" controls playsinline hidden aria-label="Finished commercial"></video><div class="actions"><a id="download" class="download" download="Northstar.mp4" hidden>Download MP4 ↓</a><a id="trace" class="text" download hidden>JSON trace ↓</a></div><div id="artifacts" class="actions" hidden><a id="draft" class="text" target="_blank">Watch first cut ↗</a><a id="model" class="text" download="Stage.glb">3D stage ↓</a><a id="receipt" class="text">Reopen run ↗</a></div><div id="events"></div></section>
+</div></main>
+<footer><div class="wrap row spread"><span class="micro">Northstar &nbsp; ✦ &nbsp; North Pole</span><div class="row"><a class="text" href="/assets/Workshop.mp4">Workshop film</a><a class="text" href="/assets/Holly.mp4">Holly</a></div></div></footer>
+<dialog id="cinema"><div class="row spread"><span class="eyebrow">Northstar / The Workshop</span><button aria-label="Close film" id="close">×</button></div><video id="movie" src="/assets/Workshop.mp4" preload="none" controls playsinline></video></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n};
+for(let i=0;i<72;i++){
+ const grain=el('i'),size=1+Math.random()*2.8;
+ grain.style.cssText=`left:${Math.random()*108}%;width:${size}px;height:${size}px;opacity:${Math.random()*.7};animation-duration:${8+Math.random()*16}s;animation-delay:-${Math.random()*25}s`;
+ document.querySelector('.snow').append(grain);
+}
+$('watch').onclick=()=>{$('cinema').showModal();$('movie').play().catch(()=>{})};
+$('close').onclick=()=>$('cinema').close();$('cinema').onclose=()=>$('movie').pause();
+const videos=[...document.querySelectorAll('video')];videos.forEach(v=>v.onplay=()=>videos.forEach(other=>{if(other!==v)other.pause()}));
+async function request(url,options={}){
+ const response=await fetch(url,{cache:'no-store',...options});
+ const data=await response.json().catch(()=>null);
+ if(!response.ok||!data)throw Error(data?.error||data?.detail||`Workshop request failed (${response.status}).`);
+ return data;
+}
+const names=['Claus','Polaris','Prism','Frost','Aurora','Krampus'], roles=['Producer','Research','Creative direction','Product design','Film production','Quality assurance'];
+let agents=[], selected='Claus', running=false;
+function choose(name){
+ selected=name;
+ for(const b of $('crew').children){const active=b.dataset.name===name;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)}
+ const agent=agents.find(a=>a.name===name);
+ $('agentName').textContent=name;$('role').textContent=agent?.role||roles[names.indexOf(name)];
+ $('address').textContent=agent?.address||'';$('copy').hidden=!agent?.address;$('copy').textContent='Copy address';
+}
+for(const name of names){
+ const button=el('button'),img=el('span');button.className='agent';button.dataset.name=name;
+ img.className='portrait';img.style.backgroundImage=`url('/assets/elves/${name}.jpg')`;
+ button.append(img,el('span',name));button.onclick=()=>choose(name);$('crew').append(button);
+}
+choose(selected);
+request('/api/agents').then(data=>{agents=data.agents;choose(selected);$('network').textContent=data.public===false?'Local agent addresses · not public':''}).catch(()=>{$('network').textContent='Agent addresses unavailable.'});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('address').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the address to copy'}};
+function film(name){
+ if(running)return;
+ for(const button of $('films').children)button.setAttribute('aria-pressed',button.textContent===name);
+ $('chosen').textContent=name;$('openFilm').href=`/assets/${name}.mp4`;
+ $('preview').src=$('openFilm').href+'#t=0.5';$('caption').textContent=name==='Holly'?'Holly’s gingerbread commercial':'Inside the Christmas workshop';
+}
+for(const button of $('films').children)button.onclick=()=>film(button.textContent);
+const samples=['We built ours on Christmas Eve. Even the chimney stayed up!','My daughter saved the red gumdrop for the very last step.'];
+function review(value=''){
+ if($('reviews').childElementCount>=8)return;
+ const row=el('div'),input=el('textarea'),remove=el('button','×');row.className='review';input.maxLength=180;input.rows=2;input.placeholder='Paste a customer review';input.value=value;input.setAttribute('aria-label','Customer review');
+ remove.type='button';remove.className='remove';remove.setAttribute('aria-label','Remove review');remove.onclick=()=>{row.remove();$('addReview').disabled=false};
+ row.append(input,remove);$('reviews').append(row);$('addReview').disabled=$('reviews').childElementCount>=8;if(!value)input.focus();
+}
+$('addReview').onclick=()=>review();
+$('addCredit').onclick=()=>{
+ const row=el('div');row.className='credit';
+ for(const key of ['creator','creation','kind','value']){
+  const label=el('label',key[0].toUpperCase()+key.slice(1)),field=el(key==='kind'?'select':'input');field.required=true;field.name=key;
+  if(key==='kind')for(const kind of ['review','tagline','cta'])field.add(new Option(kind==='cta'?'Call to action':kind,kind));
+  label.append(field);row.append(label);
+ }
+ const remove=el('button','Remove contribution');remove.type='button';remove.className='text';remove.onclick=()=>row.remove();row.append(remove);$('creditRows').append(row);row.querySelector('input').focus();
+};
+$('brief').addEventListener('invalid',e=>{if($('credits').contains(e.target))$('credits').open=true},true);
+let thumbURL;
+function showPhoto(file){
+ if(thumbURL)URL.revokeObjectURL(thumbURL);
+ $('thumb').hidden=$('removePhoto').hidden=!file;$('plus').hidden=!!file;$('fileName').textContent=file?file.name:'Add a product photo';
+ $('template').textContent=file?'Your product photo is attached.':'Without a photo, we’ll use the bakery template.';
+ if(file){thumbURL=URL.createObjectURL(file);$('thumb').src=thumbURL}else{$('photo').value='';$('thumb').removeAttribute('src')}
+}
+$('photo').onchange=()=>{
+ const file=$('photo').files[0];$('formError').textContent='';
+ if(file&&(!['image/jpeg','image/png'].includes(file.type)||file.size>4*1024*1024||!file.size)){$('formError').textContent='Choose a JPEG or PNG up to 4 MB.';showPhoto(null)}else showPhoto(file);
+};
+$('removePhoto').onclick=()=>showPhoto(null);
+let demo;
+function populate(sample){
+ demo=sample;$('brand').value=sample?'Holly’s Bakery':'';$('product').value=sample?'Gingerbread cottage kit':'';$('goal').value=sample?'Drive Christmas preorders for family baking nights':'';
+ $('reviews').replaceChildren();$('addReview').disabled=false;if(sample)samples.forEach(review);
+ $('reviewTitle').textContent=sample?'Sample reviews':'Customer reviews';$('sampleNote').hidden=!sample;
+ $('source').textContent=sample?'Holly’s bakery demo':'Custom brief';$('reset').textContent=sample?'Start blank':'Load Holly demo';
+ $('creditRows').replaceChildren();$('credits').open=false;$('formError').textContent='';showPhoto(null);if($('chosen').textContent!=='Holly')film('Holly');
+}
+populate(true);$('reset').onclick=()=>{populate(!demo);$('brand').focus()};
+function lock(busy){
+ running=busy;$('inputs').disabled=busy;for(const b of $('films').children)b.disabled=busy;
+ $('send').querySelector('span').textContent=busy?'In production…':'Send to the workshop';$('log').classList.toggle('busy',busy);
+}
+let traceURL,jobId,lastEvents='';
+function showEvents(events){
+ const snapshot=JSON.stringify(events);if(snapshot===lastEvents)return;
+ const box=$('events'),opened=new Set([...box.querySelectorAll('details[open]')].map(n=>n.dataset.index));
+ const follow=box.scrollHeight-box.scrollTop-box.clientHeight<32;
+ box.replaceChildren();events.forEach(({agent,stage,data},index)=>{
+  const d=el('details'),head=el('summary');d.dataset.index=index;d.open=opened.has(String(index));head.append(el('b',agent),String(stage).replace(/_/g,' '));
+  d.append(head,el('pre',typeof data==='string'?data:JSON.stringify(data,null,2)));box.append(d);
+ });
+ if(follow)box.scrollTop=box.scrollHeight;
+ const current=events.at(-1);if(names.includes(current?.agent))choose(current.agent);lastEvents=snapshot;
+}
+function render(job){
+ const {status,events=[],video,error}=job,done=status==='ready'||status==='failed';
+ $('status').textContent=status==='ready'?'Your film is ready':status==='failed'?'Production stopped':status==='queued'?'Brief received':'In production';
+ $('message').className=error?'problem':'';
+ const latest=events.at(-1);$('message').textContent=error||(done?'':latest?`${latest.agent} · ${String(latest.stage).replace(/_/g,' ')}`:status);
+ showEvents(events);
+ if(traceURL)URL.revokeObjectURL(traceURL);
+ traceURL=URL.createObjectURL(new Blob([JSON.stringify(job,null,2)],{type:'application/json'}));$('trace').href=traceURL;$('trace').download=`northstar-${jobId}.json`;$('trace').hidden=false;
+ $('artifacts').hidden=status!=='ready';
+ if(status==='ready'&&video){
+  $('draft').href=`/files/${job.id}/draft.mp4`;$('model').href=job.stage;$('receipt').href=`/?run=${job.id}#log`;
+  const checks=events.filter(e=>e.agent==='Krampus');
+  $('message').textContent=checks.length===2?`Opening revised · ${events.find(e=>e.agent==='Prism').data.opening_seconds}s replaced · Second check passed.`:'First cut passed inspection.';
+  const url=new URL(video,location.href);if(!['http:','https:'].includes(url.protocol))throw Error('Invalid video URL.');
+  $('result').src=$('download').href=url.href;$('result').hidden=$('download').hidden=false;
+ }else if(status==='ready')$('message').textContent='No video link was returned. See the JSON trace.';
+ if(done)lock(false);else setTimeout(poll,1000);
+}
+async function poll(){
+ $('retry').hidden=true;
+ try{render(await request('/api/jobs/'+encodeURIComponent(jobId)))}catch(err){$('status').textContent='Updates paused';$('message').textContent=err.message;$('retry').hidden=false;$('log').classList.remove('busy')}
+}
+$('retry').onclick=()=>{lock(true);poll()};
+$('brief').onsubmit=async e=>{
+ e.preventDefault();if(running)return;
+ const payload={reference:$('chosen').textContent,reviews:[...$('reviews').querySelectorAll('textarea')].map(n=>n.value.trim()).filter(Boolean)};
+ for(const id of ['brand','product','goal']){payload[id]=$(id).value.trim();if(!payload[id]){$('formError').textContent=`Enter a ${id}.`;$(id).focus();return}}
+ const credits=[...$('creditRows').children].map(row=>Object.fromEntries([...row.querySelectorAll('input,select')].map(n=>[n.name,n.value.trim()])));
+ if(credits.some(c=>Object.values(c).includes(''))){$('credits').open=true;$('formError').textContent='Complete or remove empty contributions.';return}
+ if(credits.length)payload.contributions=credits;
+ const file=$('photo').files[0];lock(true);$('formError').textContent='';
+ $('desk').classList.add('started');$('status').textContent='Sending your brief…';$('message').textContent='';$('events').replaceChildren();lastEvents='';$('result').pause();
+ for(const id of ['result','trace','download','retry'])$(id).hidden=true;
+ $('log').focus({preventScroll:true});$('log').scrollIntoView({block:'center'});
+ try{
+  if(file)payload.photo=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Could not read your photo.'));reader.readAsDataURL(file)});
+  const job=await request('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  jobId=job.id;render(job);
+ }catch(err){lock(false);$('status').textContent='Brief not submitted';$('message').textContent=$('formError').textContent=err.message;}
+};
+const saved=new URLSearchParams(location.search).get('run');
+if(/^[a-f0-9]{32}$/.test(saved)){jobId=saved;$('desk').classList.add('started');lock(true);poll()}
+</script>
+</body></html>

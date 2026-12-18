@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aurora / Northstar</title>
+<style>
+*{box-sizing:border-box}body{margin:6vw;background:#081624;color:#fff8de;font:18px Helvetica Neue,Arial}header{letter-spacing:.24em;font:14px monospace;color:#9beadb;border-bottom:1px solid #426073;padding-bottom:18px}main{display:grid;grid-template-columns:1fr 2fr;gap:5vw;align-items:center}h1{font:italic 6vw Georgia;margin:4vw 0 2vw}input,select,button{background:transparent;color:inherit;font:inherit;width:100%;border:0;border-bottom:1px solid #426073;padding:12px 0;margin-bottom:24px}label{display:block;color:#9fc4cf;font:13px monospace}button{background:#9beadb;color:#081624;cursor:pointer}button:disabled{opacity:.5}video{width:100%;aspect-ratio:16/9;background:#07111c}p,a{color:#9beadb;font:15px monospace}@media(max-width:760px){main{display:block}h1{font-size:64px}}
+</style><header>NORTHSTAR &nbsp; / &nbsp; WINTER STUDIO</header><main><form><h1>Aurora</h1>
+<label for="title">01 / BRAND</label><input id="title" name="title" value="Night Owl" maxlength="16" required>
+<label for="message">02 / CLOSING LINE</label><input id="message" name="message" value="Hot cocoa until midnight." maxlength="40" required>
+<label for="theme">03 / MOTION</label><select id="theme" name="theme"><option value="Aurora">Aurora — Northern lights</option><option value="Frost">Frost — Snow globe</option><option value="Claus">Claus — Gift</option><option value="Krampus">Krampus — Mask</option><option value="Polaris">Polaris — Compass</option><option value="Prism">Prism — Spectrum</option></select><button>Render film &nbsp; →</button></form>
+<section><video controls playsinline></video><p role="status">15 SEC / 1080P / INSTRUMENTAL</p><a hidden download="winter.mp4">Download MP4</a></section></main>
+<script>
+const form=document.querySelector('form'),statusLine=document.querySelector('p'),link=document.querySelector('a');
+form.onsubmit=async event=>{
+ event.preventDefault();form.querySelector('button').disabled=true;link.hidden=true;
+ try{
+ let job=await (await fetch('/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))})).json();
+ while(['queued','rendering'].includes(job.status)){
+ statusLine.textContent=job.status==='queued'?'Queued…':'Rendering 360 frames…';
+ await new Promise(resolve=>setTimeout(resolve,1500));job=await (await fetch(job.poll)).json();
+ }
+ if(!job.video)throw Error(job.error||'Render failed. Please retry.');
+ document.querySelector('video').src=link.href=job.video;link.hidden=false;statusLine.textContent='Ready / 15 SEC / 1080P';
+ }catch(error){statusLine.textContent=error.message}finally{form.querySelector('button').disabled=false}
+};
+</script></html>

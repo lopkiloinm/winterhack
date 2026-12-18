@@ -1,0 +1,6 @@
+uagents==0.27.0
+uagents-core==0.4.13
+httpx==0.28.1
+aiohttp==3.14.5
+Pillow>=11,<14
+requests>=2.32,<3

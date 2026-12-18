@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Rival Watcher — News desk</title>
+  <style>
+    :root {
+      --ink: #161916;
+      --muted: #616660;
+      --line: #d6d8d2;
+      --red: #b92e17;
+      --paper: #fafaf7;
+      --mono: "SFMono-Regular", Consolas, monospace;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        15px/1.45 "Helvetica Neue",
+        Arial,
+        sans-serif;
+    }
+    main {
+      max-width: 1490px;
+      margin: auto;
+      padding: 0 3.6vw 48px;
+    }
+    button,
+    select,
+    input {
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      padding: 0;
+      border-radius: 0;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button:hover,
+    a:hover,
+    summary:hover {
+      color: var(--red);
+    }
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 2px;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: wait;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    header,
+    nav,
+    form,
+    .tools,
+    .line,
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    header {
+      padding: 19px 0;
+      border-bottom: 2px solid;
+      justify-content: space-between;
+    }
+    header strong {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 23px;
+      letter-spacing: -1.2px;
+    }
+    svg {
+      color: var(--red);
+    }
+    form {
+      gap: 0;
+      width: min(420px, 45%);
+      border: 1px solid #a6aaa3;
+      background: white;
+    }
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 8px 12px;
+    }
+    form button {
+      background: var(--ink);
+      color: white;
+      padding: 9px 18px;
+      font-size: 14px;
+    }
+    form button:hover {
+      background: var(--red);
+      color: white;
+    }
+    nav {
+      font-size: 13px;
+      gap: 18px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    nav button[aria-current="true"] {
+      color: var(--red);
+      font-weight: 700;
+    }
+    small,
+    .meta,
+    time,
+    .score,
+    summary,
+    #status {
+      font: 12px/1.5 var(--mono);
+      color: var(--muted);
+    }
+    #status {
+      margin-left: auto;
+    }
+    .tools {
+      margin: 27px 0 21px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    h1 {
+      font-size: clamp(32px, 3.4vw, 50px);
+      letter-spacing: -0.055em;
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+    }
+    .tools small {
+      align-self: end;
+      padding-bottom: 4px;
+    }
+    .tools button {
+      margin-left: auto;
+      border-bottom: 1px solid;
+      font-weight: 500;
+    }
+    .desk {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+      border-top: 2px solid;
+    }
+    .wire {
+      border-right: 1px solid var(--line);
+      min-width: 0;
+    }
+    .line,
+    .tabs {
+      min-height: 46px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .line {
+      padding-right: 18px;
+      justify-content: space-between;
+    }
+    .line select {
+      font-weight: 600;
+      max-width: 48%;
+    }
+    .line select + select {
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .story {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 45px 1fr 40px;
+      gap: 12px;
+      padding: 16px 18px 16px 6px;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .story:hover {
+      background: #efefeb;
+      color: inherit;
+    }
+    .story[aria-pressed="true"] {
+      background: #f5e9df;
+      box-shadow: inset 3px 0 var(--red);
+    }
+    .story b {
+      font-size: 16px;
+      line-height: 1.3;
+      font-weight: 550;
+      letter-spacing: -0.22px;
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    .story small {
+      display: block;
+      margin-top: 5px;
+      font:
+        13px/1.4 "Helvetica Neue",
+        Arial,
+        sans-serif;
+    }
+    .score {
+      text-align: right;
+      font-weight: bold;
+      color: var(--ink);
+    }
+    .score:after {
+      content: "";
+      display: block;
+      height: 3px;
+      background: #c5c6c0;
+      border-left: var(--fill) solid var(--red);
+      margin-top: 5px;
+    }
+    time {
+      text-align: right;
+    }
+    .reader {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      padding-left: clamp(18px, 2.4vw, 42px);
+      max-height: 100vh;
+      overflow: auto;
+      overflow-wrap: anywhere;
+    }
+    .tabs button {
+      align-self: stretch;
+      border-bottom: 2px solid transparent;
+    }
+    .tabs button[aria-selected="true"] {
+      font-weight: 600;
+      border-color: var(--red);
+    }
+    #detail {
+      padding: 24px 0;
+    }
+    .kicker {
+      font: 600 12px/1.4 var(--mono);
+      text-transform: uppercase;
+      color: var(--red);
+      letter-spacing: 0.06em;
+    }
+    h2 {
+      font:
+        normal clamp(26px, 2.2vw, 36px) / 1.12 Georgia,
+        serif;
+      letter-spacing: -0.035em;
+      margin: 12px 0 18px;
+    }
+    h3 {
+      font-size: 15px;
+      margin: 22px 0 6px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    #detail a {
+      display: block;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    #detail p {
+      line-height: 1.55;
+    }
+    #detail .meta {
+      margin-top: 5px;
+    }
+    #more {
+      width: 100%;
+      padding: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+    #empty {
+      padding: 24px 0;
+    }
+    footer {
+      margin-top: 30px;
+      border-top: 1px solid;
+      padding-top: 12px;
+      overflow-wrap: anywhere;
+    }
+    footer p {
+      margin: 8px 0;
+      font: 12px/1.5 var(--mono);
+    }
+    #back {
+      display: none;
+    }
+    @media (max-width: 760px) {
+      header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 0;
+      }
+      form {
+        width: 100%;
+      }
+      nav {
+        gap: 12px;
+      }
+      #status {
+        width: 100%;
+        margin: 0;
+      }
+      .tools {
+        margin: 18px 0;
+        gap: 8px;
+      }
+      .tools small {
+        order: 3;
+        width: 100%;
+      }
+      .desk {
+        display: block;
+      }
+      .reader {
+        display: none;
+        position: static;
+        max-height: none;
+        padding: 0;
+      }
+      .wire {
+        border: 0;
+      }
+      .reading .wire {
+        display: none;
+      }
+      .reading .reader,
+      .reading #back {
+        display: block;
+      }
+      .story {
+        grid-template-columns: 39px 1fr 30px;
+        padding: 14px 5px;
+        gap: 9px;
+      }
+      .tabs {
+        gap: 14px;
+      }
+      #back {
+        margin-right: auto;
+      }
+      .line {
+        padding: 0;
+      }
+    }
+    @keyframes sweep {
+      from {
+        transform: translateX(-100%);
+      }
+      to {
+        transform: translateX(400%);
+      }
+    }
+    @keyframes lift {
+      from {
+        opacity: 0;
+        transform: translateY(9px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes draw-score {
+      from {
+        transform: scaleX(0);
+      }
+    }
+    @keyframes turn-page {
+      from {
+        opacity: 0;
+        transform: translateX(14px);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      :root {
+        --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+      }
+      nav {
+        position: relative;
+        overflow: hidden;
+      }
+      nav[aria-busy="true"]::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 25%;
+        height: 2px;
+        background: var(--red);
+        animation: sweep 1.15s ease-in-out infinite;
+      }
+      button,
+      a {
+        transition:
+          color 140ms,
+          background-color 180ms,
+          box-shadow 220ms,
+          transform 160ms var(--ease);
+      }
+      form button:active,
+      #save:active {
+        transform: translateY(2px);
+      }
+      #detail a:hover {
+        transform: translateX(3px);
+      }
+      .story.enter,
+      #detail > *,
+      details[open] #agents {
+        animation: lift 300ms var(--ease) var(--delay, 0ms) backwards;
+      }
+      .enter .score::after {
+        transform-origin: left;
+        animation: draw-score 440ms var(--ease) var(--delay) backwards;
+      }
+      #detail > :nth-child(n + 3) {
+        --delay: 45ms;
+      }
+      #detail > :nth-child(n + 7) {
+        --delay: 85ms;
+      }
+      .tabs button {
+        position: relative;
+        border-color: transparent;
+      }
+      .tabs button::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -2px;
+        height: 2px;
+        background: var(--red);
+        transform: scaleX(0);
+        transition: transform 230ms var(--ease);
+      }
+      .tabs [aria-selected="true"]::after {
+        transform: scaleX(1);
+      }
+      @media (max-width: 760px) {
+        .reading .reader {
+          animation: turn-page 240ms var(--ease);
+        }
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <strong
+        ><svg width="32" height="27" viewBox="0 0 32 27" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M0 2h6l6 16 3-8-3-8h6l6 16 3-8-3-8h6l2 7-6 16h-5l-3-8-3 8H9Z"
+          /></svg
+        >Rival Watcher</strong
+      >
+      <form>
+        <input
+          aria-label="Company or product"
+          required
+          maxlength="64"
+          value="Anthropic"
+          placeholder="Company or product"
+        /><button>Scan</button>
+      </form>
+    </header>
+    <nav aria-label="Quick searches">
+      <small>Quick scan</small><button>Anthropic</button><button>OpenAI</button
+      ><button>Stripe</button><button>Figma</button><button>Nvidia</button
+      ><span role="status" id="status"></span>
+    </nav>
+    <div id="results" hidden>
+      <div class="tools">
+        <h1></h1>
+        <small id="counts"></small><button id="save">Download brief ↓</button>
+      </div>
+      <div class="desk">
+        <div class="wire">
+          <div class="line">
+            <select id="category" aria-label="Filter by event"></select
+            ><select id="order" aria-label="Sort headlines">
+              <option>Highest priority</option>
+              <option>Newest first</option>
+              <option>Most coverage</option>
+            </select>
+          </div>
+          <div id="list"></div>
+          <button id="more">Show more</button>
+        </div>
+        <aside class="reader">
+          <div class="tabs">
+            <button id="back">← Headlines</button
+            ><button id="evidence" aria-selected="true">Evidence</button
+            ><button id="brief" aria-selected="false">Editor’s brief</button>
+          </div>
+          <div id="detail" tabindex="-1"></div>
+        </aside>
+      </div>
+      <footer>
+        <details>
+          <summary>Fetch.ai agent addresses</summary>
+          <div id="agents"></div>
+        </details>
+      </footer>
+    </div>
+  </main>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      form = $("form"),
+      input = $("input"),
+      category = $("#category"),
+      order = $("#order"),
+      detail = $("#detail"),
+      desk = $(".desk");
+    let data,
+      selected,
+      limit,
+      scrollYBefore = 0;
+    function add(parent, tag, text) {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      parent.append(el);
+      return el;
+    }
+    function link(parent, text, url) {
+      const a = add(parent, "a", text + " ↗");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+    const date = (stamp, full = false) =>
+      new Date(stamp * 1000).toLocaleString("en-GB", {
+        timeZone: "UTC",
+        day: "2-digit",
+        month: "short",
+        ...(full ? { hour: "2-digit", minute: "2-digit" } : {}),
+      });
+    function show(brief = false) {
+      $("#brief").setAttribute("aria-selected", brief);
+      $("#evidence").setAttribute("aria-selected", !brief);
+      detail.replaceChildren();
+      $(".reader").scrollTop = 0;
+      if (!selected) {
+        add(
+          detail,
+          "p",
+          "No matching headlines. Check the feed status or try another company.",
+        );
+        return;
+      }
+      if (brief) {
+        add(detail, "div", "Seven-day review").className = "kicker";
+        add(detail, "h2", data.query + " in focus");
+        const seen = new Set();
+        for (const [i, g] of data.groups.slice(0, 5).entries()) {
+          add(detail, "h3", `${i + 1}. ${g.category}`);
+          link(detail, g.title, g.url);
+          if (seen.size < 3 && !seen.has(g.category)) {
+            seen.add(g.category);
+            add(detail, "p", `${g.owner}: ${g.action}`);
+          }
+        }
+        return;
+      }
+      const g = selected;
+      add(detail, "div", g.category).className = "kicker";
+      add(detail, "h2", g.title);
+      add(detail, "div", date(g.stamp, true) + " UTC").className = "meta";
+      link(detail, "Read at " + g.source, g.url);
+      add(detail, "h3", "Suggested check · " + g.owner);
+      add(detail, "p", g.action);
+      add(detail, "h3", `Priority ${g.score} / 100`);
+      add(detail, "p", g.reason);
+      add(
+        detail,
+        "p",
+        "This ranks headlines, not the accuracy of their claims.",
+      ).className = "meta";
+      add(detail, "h3", `Coverage (${g.coverage.length})`);
+      for (const r of g.coverage)
+        link(detail, r.source + " — " + r.title, r.url);
+    }
+    function draw(reset = false) {
+      const list = $("#list");
+      const existing = list.childElementCount;
+      // Keep existing rows in place when paging; animate only new arrivals.
+      const start = reset ? 0 : existing;
+      if (reset) list.replaceChildren();
+      const rows = data.groups.filter(
+        (g) => !category.value || category.value === g.category,
+      );
+      if (order.selectedIndex === 1) rows.sort((a, b) => b.stamp - a.stamp);
+      if (order.selectedIndex === 2)
+        rows.sort((a, b) => b.coverage.length - a.coverage.length);
+      if (reset) {
+        limit = 12;
+        selected = rows[0];
+        desk.classList.remove("reading");
+        show();
+      }
+      for (const [index, g] of rows.slice(start, limit).entries()) {
+        const row = add(list, "button", "");
+        row.className = "story enter";
+        row.style.setProperty("--delay", `${Math.min(index, 8) * 28}ms`);
+        row.setAttribute("aria-pressed", g === selected);
+        add(row, "time", date(g.stamp));
+        const body = add(row, "span", "");
+        add(body, "b", g.title);
+        add(
+          body,
+          "small",
+          `${g.source}  ·  ${g.category}` +
+            (g.coverage.length > 1 ? `  ·  ${g.coverage.length} reports` : ""),
+        );
+        const score = add(row, "span", g.score);
+        score.className = "score";
+        score.title = "Priority out of 100";
+        score.style.setProperty("--fill", `${g.score * 0.28}px`);
+        row.onclick = () => {
+          selected = g;
+          list
+            .querySelector("[aria-pressed=true]")
+            ?.setAttribute("aria-pressed", false);
+          row.setAttribute("aria-pressed", true);
+          show();
+          scrollYBefore = window.scrollY;
+          desk.classList.add("reading");
+          if (matchMedia("(max-width:760px)").matches) {
+            desk.scrollIntoView();
+            detail.focus({ preventScroll: true });
+          }
+        };
+      }
+      if (!rows.length)
+        add(list, "p", "No headlines found in the last seven days.").id =
+          "empty";
+      $("#more").hidden = rows.length <= limit;
+      $("#more").textContent =
+        `Show ${Math.min(12, rows.length - limit)} more of ${rows.length}`;
+    }
+    $("#back").onclick = () => {
+      desk.classList.remove("reading");
+      window.scrollTo(0, scrollYBefore);
+      $("#list [aria-pressed=true]")?.focus({ preventScroll: true });
+    };
+    $("#brief").onclick = () => show(true);
+    $("#evidence").onclick = () => show();
+    category.onchange = order.onchange = () => draw(true);
+    $("#more").onclick = () => {
+      limit += 12;
+      draw();
+    };
+    function render() {
+      $("h1").textContent = data.query;
+      $("#counts").textContent =
+        `7 days / ${data.total} headlines / ${data.groups.length} stories`;
+      category.replaceChildren();
+      category.add(new Option("All events", ""));
+      for (const name of new Set(data.groups.map((g) => g.category)))
+        category.add(new Option(name, name));
+      $("#agents").replaceChildren();
+      for (const [role, address] of Object.entries(data.addresses))
+        add($("#agents"), "p", role + " · " + address);
+      for (const btn of document.querySelectorAll("nav button"))
+        btn.setAttribute(
+          "aria-current",
+          btn.textContent.toLowerCase() === data.query.toLowerCase(),
+        );
+      draw(true);
+      $("#results").hidden = false;
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        $(".tools").animate?.(
+          [
+            { opacity: 0, transform: "translateY(6px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 320, easing: "ease-out" },
+        );
+      }
+    }
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      $("nav").setAttribute("aria-busy", "true");
+      const status = $("#status");
+      status.textContent = "Scanning " + input.value + "…";
+      const controls = document.querySelectorAll(
+        "form button,nav button,input",
+      );
+      for (const el of controls) el.disabled = true;
+      try {
+        const r = await fetch("/scan?q=" + encodeURIComponent(input.value));
+        if (!r.ok) throw Error(await r.text());
+        data = await r.json();
+        status.textContent = Object.entries(data.feeds)
+          .map(([k, v]) => `${k}: ${v}`)
+          .join(" · ");
+        render();
+      } catch (err) {
+        status.textContent = err.message;
+      } finally {
+        $("nav").setAttribute("aria-busy", "false");
+        for (const el of controls) el.disabled = false;
+      }
+    };
+    for (const btn of document.querySelectorAll("nav button"))
+      btn.onclick = () => {
+        input.value = btn.textContent;
+        form.requestSubmit();
+      };
+    $("#save").onclick = () => {
+      const a = document.createElement("a");
+      a.download = data.query + "-brief.txt";
+      a.href = URL.createObjectURL(
+        new Blob([data.text], { type: "text/plain" }),
+      );
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    form.requestSubmit();
+  </script>
+</html>
